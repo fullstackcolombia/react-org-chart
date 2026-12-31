@@ -1,0 +1,97 @@
+{
+  "name": "@fullstackcolombia/react-org-chart",
+  "version": "0.1.0",
+  "description": "Interactive org chart for React: pan, zoom, fold, search, drag to reorganize and export to PNG or SVG. Zero dependencies.",
+  "keywords": [
+    "react",
+    "org-chart",
+    "orgchart",
+    "organization-chart",
+    "organizational-chart",
+    "organigram",
+    "hierarchy",
+    "tree",
+    "drag-and-drop",
+    "hr",
+    "company-structure",
+    "svg"
+  ],
+  "author": "FullStack Colombia <info@fullstackcolombia.com>",
+  "license": "MIT",
+  "homepage": "https://fullstackcolombia.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fullstackcolombia/react-org-chart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fullstackcolombia/react-org-chart/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./data": {
+      "import": {
+        "types": "./dist/data.d.ts",
+        "default": "./dist/data.js"
+      },
+      "require": {
+        "types": "./dist/data.d.cts",
+        "default": "./dist/data.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}

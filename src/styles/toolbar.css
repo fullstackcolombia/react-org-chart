@@ -1,0 +1,142 @@
+.roc-toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--roc-border);
+  background: var(--roc-surface);
+  font-size: 13px;
+}
+
+.roc-group,
+.roc-search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.roc-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.roc-search input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  max-width: 280px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--roc-line);
+  border-radius: 6px;
+  background: var(--roc-bg);
+  color: var(--roc-fg);
+  font: inherit;
+}
+
+.roc-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--roc-line);
+  border-radius: 6px;
+  background: var(--roc-bg);
+  color: var(--roc-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.roc-tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.roc-tool:focus-visible,
+.roc-search input:focus-visible {
+  outline: 2px solid var(--roc-accent);
+  outline-offset: 1px;
+}
+
+.roc-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.roc-count,
+.roc-zoom {
+  color: var(--roc-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.roc-zoom {
+  min-width: 4ch;
+  text-align: center;
+}
+
+@container (max-width: 480px) {
+  .roc-search {
+    flex-basis: 100%;
+  }
+
+  .roc-search input {
+    max-width: none;
+  }
+
+  .roc-toolbar {
+    gap: 6px;
+  }
+}
+
+/* Touch screens: targets of at least 40px. */
+@media (pointer: coarse) {
+  .roc-tool {
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .roc-search input {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .roc-toggle::before {
+    position: absolute;
+    content: '';
+    inset: -9px;
+  }
+}
+
+@media (forced-colors: active) {
+  .roc-lines {
+    stroke: CanvasText;
+  }
+
+  .roc-lines .roc-line-active {
+    stroke: Highlight;
+    stroke-width: 4;
+  }
+
+  .roc-card,
+  .roc-toggle,
+  .roc-tool {
+    border-color: CanvasText;
+  }
+
+  .roc-node[data-selected],
+  .roc-node[data-matched],
+  .roc-node:focus-visible {
+    outline-color: Highlight;
+  }
+}

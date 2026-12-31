@@ -1,0 +1,118 @@
+.roc-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* The toolbar adapts to the width of the chart, not of the window. */
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--roc-bg);
+  color: var(--roc-fg);
+}
+
+.roc-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* Stops focus from scrolling the chart behind the view's back. */
+  overflow: clip;
+  cursor: grab;
+  user-select: none;
+  /* Dragging and pinching belong to the chart. */
+  touch-action: none;
+}
+
+.roc-viewport[data-dragging] {
+  cursor: grabbing;
+}
+
+.roc-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* Layout coordinates are physical, whatever the direction of the page. */
+  direction: ltr;
+}
+
+.roc-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--roc-line);
+  stroke-width: 1.5;
+}
+
+.roc-node {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.roc-lines .roc-line-active {
+  stroke: var(--roc-accent);
+  stroke-width: 2.5;
+}
+
+.roc-node {
+  border-radius: var(--roc-radius);
+  cursor: pointer;
+}
+
+.roc-node[data-matched] {
+  outline: 3px dashed var(--roc-accent);
+  outline-offset: 2px;
+}
+
+.roc-node[data-selected] {
+  outline: 3px solid var(--roc-accent);
+  outline-offset: 2px;
+}
+
+/* The toggle sits on the edge the lines leave from. */
+.roc-toggle {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--roc-line);
+  border-radius: 12px;
+  background: var(--roc-surface);
+  color: var(--roc-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.roc-toggle:focus-visible {
+  outline: 2px solid var(--roc-accent);
+  outline-offset: 2px;
+}
+
+[data-orientation='top'] .roc-toggle {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+[data-orientation='bottom'] .roc-toggle {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+[data-orientation='left'] .roc-toggle {
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+[data-orientation='right'] .roc-toggle {
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}

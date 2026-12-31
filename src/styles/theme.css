@@ -1,0 +1,58 @@
+/*
+ * Every public --roc-* variable is defined here, and only here. :where keeps specificity
+ * at zero so the host can override any of them. The two dark blocks must stay identical.
+ */
+:where(.roc-root) {
+  --roc-accent: #2563eb;
+  --roc-bg: #ffffff;
+  --roc-fg: #1f2328;
+  --roc-muted: #59636e;
+  --roc-surface: #ffffff;
+  --roc-subtle: #eef1f4;
+  --roc-border: #d8dee4;
+  --roc-line: #818b98;
+  --roc-ok: #1a7f37;
+  --roc-danger: #cf222e;
+  --roc-radius: 10px;
+
+  width: 100%;
+  height: 480px;
+  color-scheme: light;
+}
+
+/* Accent of one card; `node.color` replaces it. */
+:where(.roc-card) {
+  --roc-node-accent: var(--roc-accent);
+}
+
+:where(.roc-root[data-theme='dark']) {
+  --roc-accent: #6ea8fe;
+  --roc-bg: #0d1117;
+  --roc-fg: #e6edf3;
+  --roc-muted: #9da7b3;
+  --roc-surface: #161b22;
+  --roc-subtle: #262c36;
+  --roc-border: #30363d;
+  --roc-line: #6e7681;
+  --roc-ok: #3fb950;
+  --roc-danger: #f85149;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.roc-root[data-theme='auto']) {
+    --roc-accent: #6ea8fe;
+    --roc-bg: #0d1117;
+    --roc-fg: #e6edf3;
+    --roc-muted: #9da7b3;
+    --roc-surface: #161b22;
+    --roc-subtle: #262c36;
+    --roc-border: #30363d;
+    --roc-line: #6e7681;
+    --roc-ok: #3fb950;
+    --roc-danger: #f85149;
+
+    color-scheme: dark;
+  }
+}
